@@ -150,7 +150,7 @@ def refresh_out(dry_run=False):
     if not out_dir.exists():
         return []
 
-    files = [f for f in out_dir.glob("*") if f.is_file()]
+    files = [f for f in out_dir.glob("*") if f.is_file() and f.name != ".gitkeep"]
     if dry_run:
         return files
 
@@ -173,16 +173,26 @@ def restore_table(table_name: str):
         print("バックアップが存在しません。")
         return
 
+    print("0入力でキャンセルします。")
     print("復元可能なバックアップ一覧:")
     for i, f in enumerate(backups, start=1):
         print(f"{i}: {f.name}")
 
+    
     choice = input("復元するバックアップ番号を入力してください: ").strip()
-    if not choice.isdigit() or not (1 <= int(choice) <= len(backups)):
+
+    if choice == "0":
+        print("復元をキャンセルしました。")
+        return
+    try:
+        idx = int(choice) - 1
+        if idx < 0 or idx >= len(backups):
+            raise ValueError
+    except ValueError:
         print("番号が不正です。キャンセルします。")
         return
 
-    backup_path = backups[int(choice) - 1]
+    backup_path = backups[idx]
 
     # DBに反映（update_table 内で差分バックアップも取得）
     print(f"{backup_path.name} を復元中...")
