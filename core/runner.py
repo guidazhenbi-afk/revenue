@@ -11,10 +11,10 @@ from core.parser import parse_txt
 
 def parse_path(file: Path, shared_dir: Path):
     """パスを解析して各情報を分割"""
-    shared_dir = Path(shared_dir).as_posix().rstrip("/")
-    file_posix = Path(file).as_posix()
+    shared_dir_str = shared_dir.as_posix().rstrip("/")
+    file_posix = file.as_posix()
 
-    rel_path = file_posix[len(shared_dir):].lstrip("/")
+    rel_path = file_posix[len(shared_dir_str):].lstrip("/")
     parts = rel_path.split("/")
 
     hotel_code = parts[0]
@@ -36,7 +36,7 @@ def insert_dataframe(df, table_name, cursor) -> None:
     cursor.executemany(sql, [tuple(row) for row in df.to_numpy()])
 
 def mark_solved(file: Path) -> Path:
-    """処理済みファイルをsolvedディレクトリへ移動"""
+    """処理済みファイルをsolvedディレクトリへ移動"""    
     solved_path = Path(str(file).replace(KEY_DIR, KEY_DIR + "_solved", 1))
     solved_path.parent.mkdir(parents=True, exist_ok=True)
     file.rename(solved_path)
@@ -92,6 +92,11 @@ def run(logger: NDJsonLogger) -> None:
         except Exception as e:
             conn.rollback()
             logger.error(event=EVENT["SOLVE_FILE"], status=STATUS["FAIL"], file=str(file), error=str(e))
+
+        finally:
+            if conn and conn.is_connected():
+                cursor.close()
+                conn.close()
 
     cursor.close()
     conn.close()

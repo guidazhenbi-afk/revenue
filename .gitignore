@@ -38,3 +38,8 @@ Thumbs.db
 # test
 tests/
 .pytest_cache/
+
+# io
+storage/in/*.csv
+storage/out/*.csv
+storage/backup/*.csv
