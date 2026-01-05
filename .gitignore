@@ -13,7 +13,7 @@ __pycache__/
 *.sublime-workspace
 
 # Logs
-logs/
+logs/*.log
 *.log
 
 # Environment
