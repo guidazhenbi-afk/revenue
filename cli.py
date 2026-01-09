@@ -24,6 +24,7 @@ def main():
     # output
     p_output = sub.add_parser("output", help="テーブルを CSV に出力")
     p_output.add_argument("table", help="出力対象のテーブル名")
+    p_output.add_argument("--out_rule", help="export の SQL ルール")
 
     # template
     p_template = sub.add_parser("template", help="インポート用テンプレートCSVを作成")
@@ -59,7 +60,7 @@ def main():
             print("backupなし")
 
     elif args.command == "output":
-        out_path = output_table(args.table)
+        out_path = output_table(args.table, args.out_rule)
         print(f"output: {out_path}")
         os.startfile(out_path)
 
@@ -75,7 +76,7 @@ def main():
             out_columns=args.out_columns,
             out_rule=args.out_rule
         )
-        print(f"SCHEMA に {args.table} を追加しました。")
+        print(f"schemaに {args.table} を追加しました。")
 
     elif args.command == "refresh":
         files = refresh_out(dry_run=True)

@@ -4,7 +4,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Dict
 
-from core.logger import NDJsonLogger, STATUS, EVENT
+from config.logger import NDJsonLogger, STATUS, EVENT
 
 def parse_txt(
     path: Path | str, 

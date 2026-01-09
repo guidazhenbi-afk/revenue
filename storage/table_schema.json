@@ -77,5 +77,68 @@
       "capacity"
     ],
     "out_rule": "WHERE business_date >= DATE(CONCAT(YEAR(CURDATE()) - 1, '-01-01')) AND business_date <= DATE(CONCAT(YEAR(CURDATE()), '-12-31')) ORDER BY hotel_code ASC, business_date ASC"
+  },
+  "monthly_cache": {
+    "primary_key": [],
+    "in_columns": [],
+    "out_columns": [
+      "hotel_code",
+      "hotel_name",
+      "snapshot_offset",
+      "business_month",
+      "category_code",
+      "channel_code",
+      "room",
+      "revenue",
+      "pax",
+      "adr",
+      "dor"
+    ],
+    "out_rule": "ORDER BY business_month, hotel_code, category_code, snapshot_offset DESC"
+  },
+  "daily_cache": {
+    "primary_key": [],
+    "in_columns": [],
+    "out_columns": [
+      "hotel_code",
+      "hotel_name",
+      "snapshot_offset",
+      "business_date",
+      "room",
+      "revenue",
+      "pax",
+      "adr",
+      "dor",
+      "data_type"
+    ],
+    "out_rule": "WHERE business_date <= LAST_DAY(CURDATE() + INTERVAL 5 MONTH) ORDER BY business_date, hotel_code, snapshot_offset DESC"
+  },
+  "market_budget": {
+    "primary_key": [
+      "hotel_code",
+      "market_code",
+      "business_year",
+      "business_month"
+    ],
+    "in_columns": [
+      "hotel_code",
+      "market_code",
+      "business_year",
+      "business_month",
+      "room",
+      "revenue",
+      "pax"
+    ],
+    "out_columns": [
+      "hotel_code",
+      "market_code",
+      "business_year",
+      "business_month",
+      "room",
+      "revenue",
+      "pax",
+      "month_label"
+    ],
+    "out_rule": ""
   }
 }

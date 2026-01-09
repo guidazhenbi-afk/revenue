@@ -1,4 +1,5 @@
 # core/logger.py
+import atexit
 import json 
 import socket 
 import uuid 
@@ -26,6 +27,9 @@ EVENT = {
     "BATCH_START": "batch_start", 
     "SOLVE_FILE": "solve_file", 
     "DB_ERROR": "db_error", 
+    "LOOP_ENTERED": "loop_entered",
+    "LOOP_EXIT": "loop_exit",
+    "EXECUTE_PROCEDURE": "execute_procedure",
     "BATCH_END": "batch_end" 
 }
 
@@ -49,6 +53,7 @@ class NDJsonLogger:
         self.host = socket.getfqdn()
         self.buffer: list[dict] = []
         self.buffer_size = buffer_size
+        atexit.register(self.flush)
 
     def log(self, level: str, event: str, status: str, **kwargs: Any) -> None:
         """
@@ -91,6 +96,7 @@ class NDJsonLogger:
             status=STATUS["RUNNING"],
             total_files=file_count
         )
+        self.flush()
 
     def batch_end(self, file_count: int) -> None:
         """バッチ終了時ログ"""
@@ -134,3 +140,4 @@ class NDJsonLogger:
     def error(self, event: str, status: str, **kw: Any) -> None:
         """ERRORレベルで出力"""
         self.log(level=LEVEL["ERROR"], event=event, status=status, **kw)
+        self.flush()

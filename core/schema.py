@@ -19,6 +19,10 @@ EXCULUDE = [
     ["ny", "stat"]
 ]
 
+PROCEDURES = [
+    "refresh_caches"
+]
+
 SCHEMAS = {
     # res_forecast
     "fore": {

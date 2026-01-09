@@ -3,9 +3,37 @@ from pathlib import Path
 import pandas as pd
 import mysql.connector
 import json
+import re
 from config.settings import DB_CONFIG
 
 SCHEMA_PATH = Path(__file__).parent / "table_schema.json"
+
+def validate_out_rule(out_rule: str|None):
+    """
+    out_rule の内容を検証し、破壊的なクエリや不正な構文が含まれている場合は例外を投げる。
+    """
+    if not out_rule:
+        return
+
+    # 複数のクエリ実行を禁止
+    if ";" in out_rule:
+        raise ValueError(f"不正な out_rule です（';' は使用できません）: {out_rule}")
+
+    # 危険ワードチェック
+    forbidden_keywords = [
+        "DELETE", "INSERT", "UPDATE", "DROP", "TRUNCATE", 
+        "ALTER", "REPLACE", "GRANT", "REVOKE", "EXECUTE"
+    ]
+    
+    upper_rule = out_rule.upper()
+    for kw in forbidden_keywords:
+        # 正規表現で単語として存在するかチェック
+        if re.search(rf"\b{kw}\b", upper_rule):
+            raise ValueError(f"許可されていないキーワード '{kw}' が out_rule に含まれています。")
+
+    # コメントアウトによる不正操作の防止
+    if "--" in out_rule or "/*" in out_rule:
+        raise ValueError("out_rule 内でコメント構文は使用できません。")
 
 def load_schema():
     with open(SCHEMA_PATH, "r", encoding="utf-8") as f:
@@ -83,12 +111,13 @@ def output_table(table_name: str, out_rule: str | None = None):
     SCHEMA = load_schema()
     if table_name not in SCHEMA:
         raise KeyError(f"schema未定義: {table_name}")
-
+    
     columns = SCHEMA[table_name]["out_columns"]
 
     if not out_rule:
         out_rule = SCHEMA[table_name]["out_rule"]
-
+    
+    validate_out_rule(out_rule)
     ts = datetime.datetime.now().strftime("%Y%m%d%H%M%S")
     path = Path(f"storage/out/{table_name}{ts}.csv")
     path.parent.mkdir(exist_ok=True, parents=True)
@@ -126,6 +155,7 @@ def create_template_csv(table_name: str, overwrite=False) -> Path:
     return path
 
 def add_schema(table_name: str, pk=None, in_columns=None, out_columns=None, out_rule=""):
+    validate_out_rule(out_rule)
     SCHEMA = load_schema()
     if table_name in SCHEMA:
         raise KeyError(f"{table_name} はすでに SCHEMA に存在します。")

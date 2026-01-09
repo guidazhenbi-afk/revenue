@@ -6,8 +6,8 @@ from datetime import datetime, timedelta
 from typing import List
 
 from core.schema import HOTEL_CODES, STR_YEARS, DATA_TYPES, CATEGORY_MAP, SUBFOLDERS, EXCULUDE
-from config.settings import SHARED_DIR, KEY_DIR, LOG_PATH
-from core.logger import NDJsonLogger, STATUS, EVENT
+from config.settings import SHARED_DIR, KEY_DIR
+from config.logger import NDJsonLogger, STATUS, EVENT
 
 def is_excluded(str_year: str, data_type: str, category: str) -> bool:
     """除外ルールに該当するかの判定"""

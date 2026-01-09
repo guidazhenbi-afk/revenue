@@ -1,0 +1,84 @@
+{
+  "actual": {
+    "primary_key": [
+      "hotel_code",
+      "category_code",
+      "channel_code",
+      "business_date"
+    ],
+    "out_columns": [
+      "hotel_code",
+      "category_code",
+      "channel_code",
+      "business_date",
+      "room",
+      "revenue",
+      "pax",
+      "business_month"
+    ],
+    "in_columns": [
+      "hotel_code",
+      "category_code",
+      "channel_code",
+      "business_date",
+      "room",
+      "revenue",
+      "pax"
+    ],
+    "out_rule": ""
+  },
+  "onhand": {
+    "primary_key": [
+      "hotel_code",
+      "created_at",
+      "category_code",
+      "channel_code",
+      "business_date"
+    ],
+    "out_columns": [
+      "hotel_code",
+      "category_code",
+      "channel_code",
+      "business_date",
+      "created_at",
+      "room",
+      "revenue",
+      "pax",
+      "business_month"
+    ],
+    "in_columns": [
+      "hotel_code",
+      "category_code",
+      "channel_code",
+      "business_date",
+      "created_at",
+      "room",
+      "revenue",
+      "pax"
+    ],
+    "out_rule": ""
+  },
+  "daily_budget": {
+    "primary_key": [
+      "hotel_code",
+      "business_date"
+    ],
+    "in_columns": [
+      "hotel_code",
+      "business_date",
+      "room",
+      "revenue",
+      "pax",
+      "capacity"
+    ],
+    "out_columns": [
+      "hotel_code",
+      "business_date",
+      "room",
+      "revenue",
+      "pax",
+      "capacity"
+    ],
+    "out_rule": ""
+  }
+}
