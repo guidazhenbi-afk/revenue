@@ -11,7 +11,7 @@ def main():
     print(f"### MAIN EXECUTED: {__file__} ###")
     print(f"### LOGFILE: {batch_logger.path} ###")
     run_batch(batch_logger)
-    run_forecast(forecast_logger)
+    # run_forecast()
 
 if __name__ == "__main__":
     main()

@@ -43,4 +43,4 @@ tests/
 storage/in/*.csv
 storage/out/*.csv
 storage/backup/*.csv
-table_schema.json
+storage/table_schema.json

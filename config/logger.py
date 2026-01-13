@@ -1,4 +1,4 @@
-# core/logger.py
+# config/logger.py
 import atexit
 import json 
 import socket 

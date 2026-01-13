@@ -32,7 +32,8 @@ DB_CONFIG = {
     "database": DB_NAME
 }
 
-HOTEL_LIST = ['aqa', 'krf']
+HOTEL_LIST = ['krf', 'aqa']
+STR_YEARS = ["ty", "ny"]
 MKT_LIST = ["AGT", "INT", "INF", "GRP", "MIC", "INB"]
 SEGMENTS = [
     ('LastMinute', 0, 3), 

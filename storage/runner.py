@@ -118,7 +118,7 @@ def output_table(table_name: str, out_rule: str | None = None):
         out_rule = SCHEMA[table_name]["out_rule"]
     
     validate_out_rule(out_rule)
-    ts = datetime.datetime.now().strftime("%Y%m%d%H%M%S")
+    ts = datetime.datetime.now().isoformat()
     path = Path(f"storage/out/{table_name}{ts}.csv")
     path.parent.mkdir(exist_ok=True, parents=True)
 

@@ -1,5 +1,7 @@
 # core/schema.py
-HOTEL_CODES = ["krf", "aqa"]
+from config.settings import HOTEL_LIST
+HOTEL_CODES = HOTEL_LIST
+
 STR_YEARS = ["ty", "ny"]
 DATA_TYPES = ["fore", "stat"]
 
