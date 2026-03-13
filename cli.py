@@ -55,7 +55,6 @@ def main():
         backup_path = input_table(args.table, csv_path)
         if backup_path:
             print(f"backup: {backup_path}")
-            os.startfile(backup_path)
         else:
             print("backupなし")
 

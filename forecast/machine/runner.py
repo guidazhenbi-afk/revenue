@@ -1,10 +1,5 @@
 # forecast/machine/runner.py
-import sys
-import os
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
 from config.settings import DB_CONFIG, HOTEL_LIST, MKT_LIST, SEGMENTS
-from config.logger import NDJsonLogger
 from forecast.loader import DataLoader
 from forecast.machine.processor import build_features
 from forecast.machine.engine import RevenueEngine

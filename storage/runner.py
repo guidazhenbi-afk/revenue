@@ -6,7 +6,7 @@ import json
 import re
 from config.settings import DB_CONFIG
 
-SCHEMA_PATH = Path(__file__).parent / "table_schema.json"
+SCHEMA_PATH = "storage/table_schema.json"
 
 def validate_out_rule(out_rule: str|None):
     """
@@ -47,7 +47,7 @@ def backup_table(table_name: str, df_backup: pd.DataFrame):
     ts = datetime.datetime.now().strftime("%Y%m%d%H%M%S")
     path = Path(f"storage/backup/{table_name}{ts}.csv")
     path.parent.mkdir(exist_ok=True, parents=True)
-    df_backup.to_csv(path, index=False)
+    df_backup.to_csv(path, index=False, encoding="utf-8-sig")
     return path
 
 def input_table(table_name: str, csv_path: Path):
@@ -118,7 +118,7 @@ def output_table(table_name: str, out_rule: str | None = None):
         out_rule = SCHEMA[table_name]["out_rule"]
     
     validate_out_rule(out_rule)
-    ts = datetime.datetime.now().isoformat()
+    ts = datetime.datetime.now().strftime("%Y-%m-%d_%H%M%S")
     path = Path(f"storage/out/{table_name}{ts}.csv")
     path.parent.mkdir(exist_ok=True, parents=True)
 
@@ -130,7 +130,7 @@ def output_table(table_name: str, out_rule: str | None = None):
     cursor.execute(sql)
     df = pd.DataFrame(cursor.fetchall())
     df = df[columns]
-    df.to_csv(path, index=False)
+    df.to_csv(path, index=False, encoding="utf-8-sig")
 
     cursor.close()
     conn.close()
@@ -150,7 +150,7 @@ def create_template_csv(table_name: str, overwrite=False) -> Path:
         raise FileExistsError(f"{path} が既に存在します。--overwrite で上書き可能。")
 
     df = pd.DataFrame(columns=columns)
-    df.to_csv(path, index=False)
+    df.to_csv(path, index=False, encoding="utf-8-sig")
     print(f"template: {path}\ninput時はファイル名からtemplateを削除してください")
     return path
 

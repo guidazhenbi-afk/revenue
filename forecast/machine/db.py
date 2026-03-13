@@ -34,10 +34,9 @@ def save_to_db(db_config, hotel_code, predict_df, eval_metrics):
 
     predict_df_csv[forecast_cols].to_csv(forecast_file, index=False, encoding='utf-8-sig')
     eval_df[eval_cols].to_csv(eval_file, index=False, encoding='utf-8-sig')
-    print(f"CSV saved: {forecast_file}, {eval_file}")
-
     conn = mysql.connector.connect(**db_config)
     cursor = conn.cursor()
+
     try:
         cursor.execute("DELETE FROM forecast_history WHERE hotel_code=%s AND forecast_date=%s", (hotel_code, today))
         cursor.execute("DELETE FROM model_evaluation WHERE hotel_code=%s AND forecast_date=%s", (hotel_code, today))
@@ -90,11 +89,11 @@ def save_to_db(db_config, hotel_code, predict_df, eval_metrics):
         cursor.executemany(ev_sql, ev_data)
 
         conn.commit()
-        print(f"Database updated for {hotel_code}")
+        print(f"### Forecast Database updated for {hotel_code} ###")
 
     except Exception as e:
         conn.rollback()
-        print(f"Database error for {hotel_code}: {e}")
+        print(f"!!! Forecast Database error for {hotel_code}: {e} !!!")
         raise e
     finally:
         cursor.close()

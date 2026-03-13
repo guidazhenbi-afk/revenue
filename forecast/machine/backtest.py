@@ -39,19 +39,22 @@ def run_backtest(target_as_of: str):
         compare_df['hotel_code'] = hotel
         compare_df['room_diff'] = compare_df['forecast_room'] - compare_df['act_room']
         compare_df['adr_diff'] = compare_df['forecast_adr'] - compare_df['act_adr']
+        compare_df['rev_diff'] = compare_df['forecast_rev'] - compare_df['act_revenue']
         compare_df['rev_error_pct'] = (compare_df['forecast_rev'] / compare_df['act_revenue'] - 1).fillna(0)
         
         cols = [
             'hotel_code', 'business_date', 'lt', 
             'forecast_room', 'act_room', 'room_diff',
             'forecast_adr', 'act_adr', 'adr_diff',
-            'forecast_rev', 'act_revenue', 'rev_error_pct'
+            'forecast_rev', 'act_revenue', 'rev_diff', 'rev_error_pct'
         ]
         hotel_results.append(compare_df[cols])
 
     if not hotel_results:
         return pd.DataFrame()
-        
+    
+    result = pd.concat(hotel_results, ignore_index=True)
+    result.to_csv(f"storage/out/backtest.csv")
     return pd.concat(hotel_results, ignore_index=True)
 
 def run_batch_evaluation(target_dates):
@@ -92,5 +95,5 @@ def run_batch_evaluation(target_dates):
     print("\nSummary saved to storage/out/batch_evaluation_summary.csv")
 
 if __name__ == "__main__":
-    targets = [pd.to_datetime(d) for d in ['2025-11-15', '2025-12-01', '2025-12-15']]
+    targets = [pd.to_datetime(d) for d in ['2025-09-01']]
     run_batch_evaluation(target_dates=targets)
